@@ -1,89 +1,77 @@
 # Advanced AI: Probabilistic Model Comparison
 
-This repository contains coursework assets for comparing three probabilistic AI approaches:
+This project compares probabilistic machine learning methods on heart-disease and fraud-detection datasets. It contains two main implementations:
 
-1. Discrete Bayesian networks
-2. Gaussian Bayesian networks
-3. Gaussian process regression
+- Gaussian Bayesian network
+- Gaussian process regression
 
-The uploaded files include Python source code, datasets, configuration files, plots, and trained or generated output artifacts. The source code and datasets are currently stored in two RAR archives and one ZIP archive.
+The repository also preserves the original source archives and extracted datasets.
 
-## Repository contents
+## Repository Structure
 
-| File or directory | Description |
-| --- | --- |
-| `gaussian bayesian network.rar` | Gaussian Bayesian network implementation, datasets, configuration files, and support modules |
-| `gaussian process.rar` | Gaussian process implementation, datasets, plots, and support modules |
-| `aai_datasets-assessment_item1.zip` | CSV datasets containing heart-disease and synthetic-fraud data |
-| `discrete bayesian network` | Placeholder or empty file for the discrete Bayesian network material |
+```text
+advanced-AI/
+├── archives/
+│   ├── gaussian bayesian network.rar
+│   ├── gaussian process.rar
+│   └── aai_datasets-assessment_item1.zip
+├── datasets/
+│   ├── heart.csv
+│   └── synthetic_fraud_dataset.csv
+├── models/
+│   ├── gaussian-bayesian-network/
+│   ├── gaussian-process/
+│   └── discrete-bayesian-network/
+└── README.md
+```
 
-## Model areas
+## Implementations
 
-### Discrete Bayesian networks
+### Gaussian Bayesian Network
 
-The repository does not currently include extracted Python source for this model. The `discrete bayesian network` item is empty and should not be treated as a runnable implementation.
+Located in `models/gaussian-bayesian-network/`.
 
-### Gaussian Bayesian networks
+This implementation contains:
 
-The `gaussian bayesian network.rar` archive contains Python modules for:
-
-- Bayesian-network data reading
+- Data reading and preprocessing
 - Bayesian-network inference
-- Bayesian-network utility functions
-- Conditional-independence testing
+- Conditional-independence tests
 - Structure learning
 - Model evaluation
 - PDF report generation
+- Original and encoded datasets
 
-Its data includes heart-disease and fraud-detection datasets, with both original and preprocessed variants.
+### Gaussian Process
 
-### Gaussian processes
+Located in `models/gaussian-process/`.
 
-The `gaussian process.rar` archive contains Python modules for:
+This implementation contains:
 
-- Gaussian-process regression with GPyTorch
-- Data reading and splitting
+- Gaussian process regression with GPyTorch
 - RBF kernel examples
+- Data reading and train/test splitting
 - Model evaluation
 - PDF report generation
+- RBF kernel plots
 
-The archive also contains RBF kernel plots and train/test datasets.
+### Discrete Bayesian Network
 
-## Dataset overview
+Located in `models/discrete-bayesian-network/`.
 
-The ZIP archive contains:
+The original repository uploads did not include source code for this implementation. This directory is reserved for future work.
 
-- `heart.csv` - a 38 KB heart-disease dataset
-- `synthetic_fraud_dataset.csv` - a synthetic fraud-detection dataset
+## Datasets
 
-Additional datasets are included in the RAR archives, including train/test splits and encoded versions of the fraud and heart datasets.
+The shared datasets are located in `datasets/`:
 
-## Getting started
+- `heart.csv`: heart-disease data
+- `synthetic_fraud_dataset.csv`: synthetic fraud-detection data
 
-### 1. Extract the archives
+Additional original, encoded, and train/test datasets are stored in the model directories and source archives.
 
-For a standard archive utility, run:
+## Setup
 
-```bash
-unzip aai_datasets-assessment_item1.zip
-7z x "gaussian bayesian network.rar"
-7z x "gaussian process.rar"
-```
-
-On Debian or Ubuntu, `7z` can be installed with:
-
-```bash
-sudo apt update
-sudo apt install p7zip-full
-```
-
-Extraction creates directories named `aai-workshop-w4 (1)` and `aai-workshop-w5(1)`, corresponding to the Gaussian Bayesian network and Gaussian process workspaces.
-
-### 2. Review dependencies
-
-The archived workspaces contain Python files. A requirements file is not included in the repository, so dependencies must be identified from the scripts before running them. Common dependencies indicated by filenames and imports include NumPy, pandas, scikit-learn, matplotlib, GPyTorch, PyTorch, and report-generation libraries.
-
-Create a virtual environment before installing anything:
+Create a virtual environment:
 
 ```bash
 python3 -m venv .venv
@@ -91,47 +79,48 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 ```
 
-Install the dependencies required by the extracted script you intend to run.
-
-### 3. Run an extracted workspace
-
-After extraction, change into the relevant folder and inspect its Python entry points:
+Install the libraries used by the implementations:
 
 ```bash
-cd "aai-workshop-w5(1)"
-ls
+python -m pip install numpy pandas scikit-learn matplotlib seaborn torch gpytorch bnlearn
+```
+
+Individual scripts may require additional libraries.
+
+## Running the Project
+
+Run scripts from their model directory because some scripts use relative file paths.
+
+Gaussian process example:
+
+```bash
+cd models/gaussian-process
 python3 KernelRBF-Example-MiniToyData.py
 ```
 
-The exact runnable script and required arguments can vary between modules. Check each script's imports and `main` section before execution.
+Gaussian Bayesian-network scripts:
 
-## Evaluation approach
+```bash
+cd models/gaussian-bayesian-network
+python3 <script-name>.py
+```
 
-The archived projects appear to cover probabilistic inference and prediction tasks on heart-disease and fraud-detection data. The repository does not yet provide a single end-to-end script or a consolidated results table, so the model comparison should be treated as coursework artifacts rather than a reproducible benchmark.
+## Evaluation
 
-For a complete comparison, record for each model:
+The repository includes evaluation utilities and datasets for the implemented models. A unified benchmark command and consolidated results table are not currently included.
 
-- Dataset used
+For a complete model comparison, document:
+
+- Dataset
 - Train/test split
-- Preprocessing steps
+- Preprocessing
 - Evaluation metrics
-- Computational setup
+- Computing environment
 - Results and limitations
 
-## Reproducibility notes
+## Notes
 
-- RAR and ZIP archives preserve the original workshop layout.
-- Generated `.pkl`, `.pyc`, and report-related files are included in some archives.
-- Preprocessed datasets and train/test splits may differ from the original CSV files.
-- Relative file paths inside extracted scripts may assume that each script is run from the workshop directory.
-- No automated test suite, dependency lockfile, or complete benchmark command is currently included.
-
-## Contributing
-
-Contributions are welcome. Useful improvements include:
-
-- Extracting source code into readable repository folders
-- Adding a `requirements.txt` or `pyproject.toml`
-- Replacing the empty discrete-Bayesian-network placeholder with runnable source
-- Adding one reproducible entry-point script
-- Adding tests and a consolidated evaluation table
+- The original RAR and ZIP archives are preserved in `archives/`.
+- Extracted model folders retain their original data and configuration files.
+- Scripts with relative paths should be run from the relevant model directory.
+- Generated reports and bytecode caches are excluded from normal source organization.

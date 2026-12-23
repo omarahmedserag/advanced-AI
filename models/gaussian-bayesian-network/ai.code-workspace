@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "../datset"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../aai-workshop-w5(1)"
+		},
+		{
+			"path": "../discrete bayesian network"
+		}
+	],
+	"settings": {}
+}
